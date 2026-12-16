@@ -1,4 +1,4 @@
-from .providers import ask
+from app.providers import ask
 
 ROLE_PROMPTS = {
 "analyst": """Analyze the source and task. Separate facts, calculations, assumptions, and recommendations. Cite page/sheet/slide/table locations where possible. List missing evidence and uncertainty.""",
