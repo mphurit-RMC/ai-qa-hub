@@ -1,4 +1,4 @@
-from app.providers import ask
+from providers import ask
 
 ROLE_PROMPTS = {
 "analyst": """Analyze the source and task. Separate facts, calculations, assumptions, and recommendations. Cite page/sheet/slide/table locations where possible. List missing evidence and uncertainty.""",
@@ -11,15 +11,15 @@ def run_review(source_text, task, configs):
     results = {}
     c = configs["analyst"]
     results["analyst"] = ask(c["provider"], c["model"], ROLE_PROMPTS["analyst"],
-        f"TASK:\n{task}\n\nSOURCE:\n{source_text}")
+        f"TASK:\\n{task}\\n\\nSOURCE:\\n{source_text}")
     # Independent reviewer receives the original source, not the Analyst's answer.
     c = configs["reviewer"]
     results["reviewer"] = ask(c["provider"], c["model"], ROLE_PROMPTS["reviewer"],
-        f"TASK:\n{task}\n\nSOURCE:\n{source_text}")
+        f"TASK:\\n{task}\\n\\nSOURCE:\\n{source_text}")
     c = configs["challenger"]
     results["challenger"] = ask(c["provider"], c["model"], ROLE_PROMPTS["challenger"],
-        f"TASK:\n{task}\n\nSOURCE:\n{source_text}\n\nANALYST:\n{results['analyst']}\n\nINDEPENDENT REVIEW:\n{results['reviewer']}")
+        f"TASK:\\n{task}\\n\\nSOURCE:\\n{source_text}\\n\\nANALYST:\\n{results['analyst']}\\n\\nINDEPENDENT REVIEW:\\n{results['reviewer']}")
     c = configs["auditor"]
     results["auditor"] = ask(c["provider"], c["model"], ROLE_PROMPTS["auditor"],
-        f"TASK:\n{task}\n\nSOURCE:\n{source_text}\n\nANALYST:\n{results['analyst']}\n\nREVIEWER:\n{results['reviewer']}\n\nCHALLENGER:\n{results['challenger']}")
+        f"TASK:\\n{task}\\n\\nSOURCE:\\n{source_text}\\n\\nANALYST:\\n{results['analyst']}\\n\\nREVIEWER:\\n{results['reviewer']}\\n\\nCHALLENGER:\\n{results['challenger']}")
     return results
