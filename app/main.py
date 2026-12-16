@@ -37,7 +37,7 @@ if uploaded and task.strip() and st.button("Run multi-agent QA", type="primary")
         for role, output in results.items():
             with st.expander(role.title(), expanded=(role == "auditor")):
                 st.markdown(output)
-        report = "\\n\\n".join(f"# {role.title()}\\n\\n{output}" for role, output in results.items())
+        report = "\n\n".join(f"# {role.title()}\n\n{output}" for role, output in results.items())
         st.download_button("Download QA report (.md)", report, file_name="ai_qa_report.md", mime="text/markdown")
     except Exception as e:
         st.error(f"Workflow stopped: {e}")
