@@ -1,7 +1,9 @@
 import streamlit as st
 from dotenv import load_dotenv
-from app.extract import extract_file
-from app.workflow import run_review
+
+# Streamlit runs this file from the app directory, so use sibling-module imports.
+from extract import extract_file
+from workflow import run_review
 
 load_dotenv()
 st.set_page_config(page_title="AI-QA Hub", page_icon="🧪", layout="wide")
@@ -35,7 +37,7 @@ if uploaded and task.strip() and st.button("Run multi-agent QA", type="primary")
         for role, output in results.items():
             with st.expander(role.title(), expanded=(role == "auditor")):
                 st.markdown(output)
-        report = "\n\n".join(f"# {role.title()}\n\n{output}" for role, output in results.items())
+        report = "\\n\\n".join(f"# {role.title()}\\n\\n{output}" for role, output in results.items())
         st.download_button("Download QA report (.md)", report, file_name="ai_qa_report.md", mime="text/markdown")
     except Exception as e:
         st.error(f"Workflow stopped: {e}")
