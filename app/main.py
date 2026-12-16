@@ -1,7 +1,7 @@
 import streamlit as st
 from dotenv import load_dotenv
-from .extract import extract_file
-from .workflow import run_review
+from app.extract import extract_file
+from app.workflow import run_review
 
 load_dotenv()
 st.set_page_config(page_title="AI-QA Hub", page_icon="🧪", layout="wide")
